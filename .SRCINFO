@@ -1,0 +1,16 @@
+pkgbase = caelestia-alabuga-fx-git
+	pkgdesc = Кастомный визуализатор ОЭЗ Алабуга и выдвижная панель FX для Caelestia Shell
+	pkgver = r1.14c4c00
+	pkgrel = 1
+	url = https://github.com/radmirismagilov7-spec/Alabuga_FX
+	arch = any
+	license = MIT
+	makedepends = git
+	depends = bash
+	depends = python
+	optdepends = quickshell: оболочка Caelestia Shell
+	optdepends = linux-wallpaperengine: фоновые живые обои на слое background
+	source = caelestia-alabuga-fx::git+https://github.com/radmirismagilov7-spec/Alabuga_FX.git
+	sha256sums = SKIP
+
+pkgname = caelestia-alabuga-fx-git

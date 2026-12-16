@@ -1,0 +1,149 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+DATA_DIR="/usr/share/caelestia-alabuga-fx"
+if [ ! -d "$DATA_DIR" ]; then
+    SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+    DATA_DIR="$(cd "$SCRIPT_DIR/../share" && pwd)"
+fi
+
+QS_DIR="$HOME/.config/quickshell/caelestia"
+CFG_DIR="$HOME/.config/caelestia"
+HYPR_DIR="$HOME/.config/hypr/hyprland"
+STATE_BKP="$HOME/.local/state/caelestia-alabuga-fx/backup"
+FLAG="/tmp/alabuga_fx_open"
+
+detect_monitor() {
+    if command -v hyprctl >/dev/null 2>&1; then
+        local mon
+        mon="$(hyprctl monitors 2>/dev/null | awk "/^Monitor / {print \$2; exit}")"
+        if [ -n "$mon" ]; then
+            printf "%s\n" "$mon"
+            return
+        fi
+    fi
+    printf "eDP-1\n"
+}
+
+reload_shell() {
+    killall -9 quickshell qs 2>/dev/null || true
+    sleep 0.4
+    nohup caelestia shell -d >/dev/null 2>&1 &
+}
+
+cmd_install() {
+    mkdir -p "$STATE_BKP" \
+             "$QS_DIR/modules/background" \
+             "$QS_DIR/services" \
+             "$QS_DIR/modules/alabugafx" \
+             "$QS_DIR/assets" \
+             "$CFG_DIR" \
+             "$HYPR_DIR"
+
+    if [ ! -f "$STATE_BKP/Visualiser.qml" ] && [ -f "$QS_DIR/modules/background/Visualiser.qml" ]; then
+        cp "$QS_DIR/modules/background/Visualiser.qml" "$STATE_BKP/Visualiser.qml"
+    fi
+    if [ ! -f "$STATE_BKP/shell.qml" ] && [ -f "$QS_DIR/shell.qml" ]; then
+        cp "$QS_DIR/shell.qml" "$STATE_BKP/shell.qml"
+    fi
+
+    cp "$DATA_DIR/Visualiser.qml" "$QS_DIR/modules/background/Visualiser.qml"
+    cp "$DATA_DIR/AlabugaFx.qml" "$QS_DIR/services/AlabugaFx.qml"
+    cp "$DATA_DIR/AlabugaFxPanel.qml" "$QS_DIR/modules/alabugafx/AlabugaFxPanel.qml"
+    cp -r "$DATA_DIR/assets/"* "$QS_DIR/assets/" 2>/dev/null || true
+
+    if [ ! -f "$CFG_DIR/alabuga_fx.json" ] && [ -f "$DATA_DIR/alabuga_fx.json" ]; then
+        cp "$DATA_DIR/alabuga_fx.json" "$CFG_DIR/alabuga_fx.json"
+    fi
+
+    python3 - << "PY"
+import os
+shell_path = os.path.expanduser("~/.config/quickshell/caelestia/shell.qml")
+if os.path.exists(shell_path):
+    txt = open(shell_path, encoding="utf-8").read()
+    imp = "import qs.modules.alabugafx"
+    if imp not in txt:
+        txt = txt.replace("import qs.services", "import qs.services\n" + imp, 1)
+    if "AlabugaFxPanel {}" not in txt:
+        pos = txt.rfind("}")
+        if pos != -1:
+            txt = txt[:pos] + "    AlabugaFxPanel {}\n}\n"
+    open(shell_path, "w", encoding="utf-8").write(txt)
+PY
+
+    touch "$HYPR_DIR/keybinds.conf"
+    sed -i "/alabuga-fx/d" "$HYPR_DIR/keybinds.conf"
+    echo "bind = SUPER ALT, A, exec, alabuga-fx toggle" >> "$HYPR_DIR/keybinds.conf"
+
+    printf "0\n" > "$FLAG"
+    hyprctl reload >/dev/null 2>&1 || true
+    reload_shell
+    echo "Установлено. Хоткей панели: SUPER + ALT + A"
+}
+
+cmd_toggle() {
+    if [ "$(cat "$FLAG" 2>/dev/null || echo 0)" = "1" ]; then
+        printf "0\n" > "$FLAG"
+    else
+        printf "1\n" > "$FLAG"
+    fi
+}
+
+cmd_wallpaper() {
+    local scene_id="${1:-3385306077}"
+    local mon="${2:-$(detect_monitor)}"
+    local wp_bin
+    wp_bin="$(find /opt /usr -name "linux-wallpaperengine" -type f -executable 2>/dev/null | head -n 1 || true)"
+    [ -z "$wp_bin" ] && wp_bin="linux-wallpaperengine"
+    killall -9 linux-wallpaperengine linux-wallpaperengine-gui 2>/dev/null || true
+    nohup "$wp_bin" "$HOME/.local/share/Steam/steamapps/workshop/content/431960/$scene_id" \
+        -r "$mon" -f 60 --volume 0 --scaling fill --clamp repeat --layer background \
+        --assets-dir "$HOME/.local/share/Steam/steamapps/common/wallpaper_engine/assets" \
+        >/dev/null 2>&1 &
+    sleep 1.0
+    reload_shell
+    echo "Обои $scene_id запущены на $mon (--layer background)"
+}
+
+cmd_status() {
+    for f in \
+        "$QS_DIR/modules/background/Visualiser.qml" \
+        "$QS_DIR/services/AlabugaFx.qml" \
+        "$QS_DIR/modules/alabugafx/AlabugaFxPanel.qml" \
+        "$CFG_DIR/alabuga_fx.json"; do
+        if [ -f "$f" ]; then
+            echo "[OK] $f"
+        else
+            echo "[MISSING] $f"
+        fi
+    done
+    echo "Панель открыта: $(cat "$FLAG" 2>/dev/null || echo 0)"
+}
+
+cmd_logs() {
+    tail -n 30 /run/user/"$(id -u)"/quickshell/by-id/*/log.qslog
+}
+
+cmd_uninstall() {
+    [ -f "$STATE_BKP/Visualiser.qml" ] && cp "$STATE_BKP/Visualiser.qml" "$QS_DIR/modules/background/Visualiser.qml"
+    [ -f "$STATE_BKP/shell.qml" ] && cp "$STATE_BKP/shell.qml" "$QS_DIR/shell.qml"
+    rm -f "$QS_DIR/services/AlabugaFx.qml"
+    rm -rf "$QS_DIR/modules/alabugafx"
+    [ -f "$HYPR_DIR/keybinds.conf" ] && sed -i "/alabuga-fx/d" "$HYPR_DIR/keybinds.conf"
+    hyprctl reload >/dev/null 2>&1 || true
+    reload_shell
+    echo "Удалено, исходные файлы восстановлены."
+}
+
+case "${1:-status}" in
+    install) cmd_install ;;
+    toggle) cmd_toggle ;;
+    wallpaper) shift; cmd_wallpaper "$@" ;;
+    status) cmd_status ;;
+    logs) cmd_logs ;;
+    uninstall) cmd_uninstall ;;
+    *)
+        echo "Использование: alabuga-fx {install|toggle|wallpaper [ID] [MON]|status|logs|uninstall}"
+        exit 1
+        ;;
+esac

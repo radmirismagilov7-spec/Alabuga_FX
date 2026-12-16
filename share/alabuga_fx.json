@@ -1,0 +1,27 @@
+{
+  "logoCx": 0.498,
+  "logoCy": 0.6,
+  "gain": 1.42,
+  "dropThreshold": 0.38,
+  "postDropDecay": 0.0016,
+  "tintOpacity": 0.16,
+  "layers": {
+    "logo": true,
+    "board": true,
+    "pulses": true,
+    "phrases": true,
+    "rightBoss": true,
+    "leftBoss": true,
+    "ticker": true,
+    "hud": true,
+    "steps": true,
+    "radarSweep": true,
+    "scanline": true,
+    "radialSpec": true,
+    "brackets": true,
+    "logoSplit": true,
+    "glitchSlices": true,
+    "vignette": true,
+    "waveReflection": true
+  }
+}
