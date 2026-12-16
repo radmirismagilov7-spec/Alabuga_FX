@@ -5,7 +5,7 @@ pkgdesc="Кастомный визуализатор ОЭЗ Алабуга и в
 arch=("any")
 url="https://github.com/radmirismagilov7-spec/Alabuga_FX"
 license=("MIT")
-depends=("bash" "python")
+depends=("bash" "python" "cava")
 optdepends=(
     "quickshell: оболочка Caelestia Shell"
     "linux-wallpaperengine: фоновые живые обои на слое background"

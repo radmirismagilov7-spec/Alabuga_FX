@@ -8,6 +8,7 @@ pkgbase = caelestia-alabuga-fx-git
 	makedepends = git
 	depends = bash
 	depends = python
+	depends = cava
 	optdepends = quickshell: оболочка Caelestia Shell
 	optdepends = linux-wallpaperengine: фоновые живые обои на слое background
 	source = caelestia-alabuga-fx::git+https://github.com/radmirismagilov7-spec/Alabuga_FX.git

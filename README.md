@@ -19,3 +19,8 @@
 - `alabuga-fx status` — проверить наличие файлов и состояние панели
 - `alabuga-fx logs` — показать последние строки `log.qslog`
 - `alabuga-fx uninstall` — вернуть исходные `Visualiser.qml` и `shell.qml`
+
+## Зависимости и фоновая сцена
+- Обязательные: `bash`, `python`, `cava`, установленная оболочка Caelestia Shell (`quickshell`).
+- Для живых обоев: `linux-wallpaperengine` и установленный Wallpaper Engine в Steam (нужна папка `steamapps/common/wallpaper_engine/assets`).
+- Используемая сцена Steam Workshop: ID `3385306077` (файлы сцены в репозиторий не включены — подпишитесь в Steam, затем выполните `alabuga-fx wallpaper 3385306077`).
