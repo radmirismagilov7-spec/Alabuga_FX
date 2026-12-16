@@ -96,7 +96,9 @@ cmd_wallpaper() {
     wp_bin="$(find /opt /usr -name "linux-wallpaperengine" -type f -executable 2>/dev/null | head -n 1 || true)"
     [ -z "$wp_bin" ] && wp_bin="linux-wallpaperengine"
     killall -9 linux-wallpaperengine linux-wallpaperengine-gui 2>/dev/null || true
-    nohup "$wp_bin" "$HOME/.local/share/Steam/steamapps/workshop/content/431960/$scene_id" \
+    local wp_path="$HOME/.local/share/Steam/steamapps/workshop/content/431960/$scene_id"
+    [ ! -d "$wp_path" ] && [ -d "$DATA_DIR/wallpaper/$scene_id" ] && wp_path="$DATA_DIR/wallpaper/$scene_id"
+    nohup "$wp_bin" "$wp_path" \
         -r "$mon" -f 60 --volume 0 --scaling fill --clamp repeat --layer background \
         --assets-dir "$HOME/.local/share/Steam/steamapps/common/wallpaper_engine/assets" \
         >/dev/null 2>&1 &

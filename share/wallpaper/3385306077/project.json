@@ -1,0 +1,97 @@
+{
+	"contentrating" : "Everyone",
+	"description" : "[h1]⠀⠀If you like the animation, don't forget to rate, favorite or share![/h1]\n\n- Game : Blue Archive\n- Character : Sorasaki Hina\n- CG Picture : Blue Archive Volume 1 Chapter 3: Footprints Left By Dreams [Hina VS Hoshino]\n\nOST:\n- [url=https://www.youtube.com/watch?v=Z_b24XEC8Q8]OST 74. Tech N Tech[/url]\n- [url=https://www.youtube.com/watch?v=iKfi8TvQThQ]OST 203[/url]\n- [url=https://www.youtube.com/watch?v=8LJC1Lpbnto]OST 219[/url]\n\n\n[url=https://linktr.ee/alfatrii][img]https://i.imgur.com/vMNE0og.png[/img][/url]\n\n\n[h1]----[/h1]\nTag Video : Blue Archive, ブルーアーカイブ, 블루 아카이브, Sorasaki Hina, Live Wallpaper, 4K, Nexon, KR Game",
+	"file" : "scene.json",
+	"general" : 
+	{
+		"properties" : 
+		{
+			"music" : 
+			{
+				"index" : 0,
+				"options" : 
+				[
+					{
+						"label" : "OST 74",
+						"value" : "1"
+					},
+					{
+						"label" : "OST 203",
+						"value" : "2"
+					},
+					{
+						"label" : "OST 219",
+						"value" : "3"
+					}
+				],
+				"order" : 100,
+				"text" : "Music",
+				"type" : "combo",
+				"value" : "1"
+			},
+			"ost203" : 
+			{
+				"fraction" : true,
+				"index" : 2,
+				"max" : 1,
+				"min" : 0,
+				"order" : 102,
+				"precision" : 2,
+				"step" : 0.1,
+				"text" : "OST 203",
+				"type" : "slider",
+				"value" : 1
+			},
+			"ost219" : 
+			{
+				"fraction" : true,
+				"index" : 3,
+				"max" : 1,
+				"min" : 0,
+				"order" : 103,
+				"precision" : 2,
+				"step" : 0.1,
+				"text" : "OST 219",
+				"type" : "slider",
+				"value" : 1
+			},
+			"ost74" : 
+			{
+				"fraction" : true,
+				"index" : 1,
+				"max" : 1,
+				"min" : 0,
+				"order" : 101,
+				"precision" : 2,
+				"step" : 0.1,
+				"text" : "OST 74",
+				"type" : "slider",
+				"value" : 1
+			},
+			"schemecolor" : 
+			{
+				"order" : 0,
+				"text" : "ui_browse_properties_scheme_color",
+				"type" : "color",
+				"value" : "0 0 0"
+			},
+			"stoporplaymusic" : 
+			{
+				"index" : 4,
+				"order" : 104,
+				"text" : "Stop or Play Music",
+				"type" : "bool",
+				"value" : true
+			}
+		},
+		"supportsvideo" : true,
+		"supportsvideoflags" : 1
+	},
+	"preview" : "preview.gif",
+	"ratingsex" : "none",
+	"ratingviolence" : "none",
+	"tags" : [ "Anime" ],
+	"title" : "But, i won't miss it this time - Blue Archive",
+	"type" : "scene",
+	"version" : 0
+}

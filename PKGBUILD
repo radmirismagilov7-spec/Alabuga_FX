@@ -5,7 +5,7 @@ pkgdesc="Кастомный визуализатор ОЭЗ Алабуга и в
 arch=("any")
 url="https://github.com/radmirismagilov7-spec/Alabuga_FX"
 license=("MIT")
-depends=("bash" "python" "cava")
+depends=("bash" "python" "cava" "quickshell" "linux-wallpaperengine")
 optdepends=(
     "quickshell: оболочка Caelestia Shell"
     "linux-wallpaperengine: фоновые живые обои на слое background"
@@ -28,4 +28,8 @@ package() {
     install -Dm644 share/AlabugaFxPanel.qml "$pkgdir/usr/share/caelestia-alabuga-fx/AlabugaFxPanel.qml"
     [ -f share/alabuga_fx.json ] && install -Dm644 share/alabuga_fx.json "$pkgdir/usr/share/caelestia-alabuga-fx/alabuga_fx.json"
     cp -r share/assets/* "$pkgdir/usr/share/caelestia-alabuga-fx/assets/" 2>/dev/null || true
+    if [ -d share/wallpaper/3385306077 ]; then
+        install -d "$pkgdir/usr/share/caelestia-alabuga-fx/wallpaper/3385306077"
+        cp -r share/wallpaper/3385306077/* "$pkgdir/usr/share/caelestia-alabuga-fx/wallpaper/3385306077/"
+    fi
 }
